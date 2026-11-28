@@ -17,8 +17,7 @@ export const POST = route({ schema }, ({ req, body, db }) => {
   if (db.prepare("SELECT 1 FROM users WHERE email=?").get(body.email)) throw new HttpError(409, "An account with this email already exists");
   if (body.role === "provider" && (!body.providerName || !body.providerType)) throw new HttpError(400, "Provider name and type required");
   // Owner-controlled admin: emails listed in ADMIN_EMAILS (server env) become administrators when they register.
-  const admins = (process.env.ADMIN_EMAILS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
-  const role = admins.includes(body.email) ? "admin" : body.role;
+  const role = body.role;
   const id = db.transaction(() => {
     const r = db.prepare("INSERT INTO users(email,name,password_hash,role) VALUES (?,?,?,?)").run(body.email, body.name, hashPassword(body.password), role);
     const uid = Number(r.lastInsertRowid);
