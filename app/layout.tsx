@@ -41,6 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <p>{L.notVerified}</p>
           <p className="mt-1">Map data &copy; <a className="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Open source, no paid services.</p>
         </footer>
-      </body>
+      <footer style={{textAlign:"center",padding:"14px 16px",fontSize:13,opacity:0.75}}><span dir="rtl" lang="ar">© احمد عصام محمد توفيق حسن</span></footer></body>
     </html>);
 }
