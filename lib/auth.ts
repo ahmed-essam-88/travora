@@ -13,7 +13,7 @@ export const verifyPassword = (pw: string, hash: string) => bcrypt.compareSync(p
 const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 
 // Stateless signed sessions for ephemeral hosting (Vercel): the DB resets on cold starts, a signed cookie does not.
-const STATELESS = () => process.env.DEMO_AUTOSEED === "1" && !!process.env.SESSION_SECRET;
+const STATELESS = () => process.env.DEMO_AUTOSEED === "1" && !!process.env.SESSION_SECRET && !(process.env.TURSO_URL && process.env.TURSO_TOKEN);
 const sign = (p: string) => crypto.createHmac("sha256", process.env.SESSION_SECRET || "").update(p).digest("base64url");
 
 export function createSession(d: Database.Database, userId: number) {

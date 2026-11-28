@@ -46,7 +46,7 @@ function seedDemo(d: Database.Database) {
     ];
     for (const [kind, title, desc, price, pol] of items) {
       const lid = Number(insL.run(pid, dest.id, kind, title, desc, price, "USD", 8, pol).lastInsertRowid);
-      for (const day of days) insAv.run(lid, day, 8);
+      d.prepare("INSERT INTO availability(listing_id,date,capacity_remaining) VALUES " + days.map((day) => `(${lid},'${day}',8)`).join(",")).run();
     }
   }
 }

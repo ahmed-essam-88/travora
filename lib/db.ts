@@ -1,4 +1,5 @@
 import Database from "better-sqlite3";
+import { remoteEnabled, openRemote } from "./remote";
 import fs from "fs";
 import path from "path";
 
@@ -33,6 +34,10 @@ export function migrate(d: Database.Database) {
 }
 
 export function getDb(): Database.Database {
+  if (!db && remoteEnabled()) {
+    // Free Turso (SQLite over HTTPS): persistent. Schema + sample data are loaded once by scripts/remote-setup.ts.
+    db = openRemote() as Database.Database;
+  }
   if (!db) {
     db = openDb();
     // Demo hosting (e.g. Vercel, where disk is ephemeral): seed reference data on a fresh database.
