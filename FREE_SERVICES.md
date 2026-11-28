@@ -20,3 +20,7 @@ Nothing in Travora needs a paid service, a credit card, or an API key to run.
 
 ## Email
 Notifications are in-app. Email is not enabled by default because free email providers need an account. Email verification is therefore optional (off).
+
+## Persistent live data: Turso (free tier, no card)
+The Vercel demo stores data in a free Turso database (SQLite over HTTPS) when `TURSO_URL` and `TURSO_TOKEN` are set. Without them the app uses a local SQLite file, which is what you want for real self-hosting. Load the schema and sample data once with `TURSO_URL=... TURSO_TOKEN=... DEMO_AUTOSEED=1 npx tsx scripts/remote-setup.ts`.
+Limits: the remote adapter runs each statement as its own HTTPS call, so multi-statement transactions are not atomic there (the overbooking check still runs, but two simultaneous bookings could race). Turso's free tier has storage and row-read quotas; check turso.tech/pricing. This is a demo database with sample data: do not store real personal data in it.
