@@ -24,7 +24,11 @@ export function seedAll(d: Database.Database, opts: { demo?: boolean } = { demo:
 function seedDemo(d: Database.Database) {
   // Demo users have random, unusable passwords: nobody can sign in as them.
   const unusable = () => hashPassword(Math.random().toString(36) + Date.now());
-  const u = d.prepare("INSERT INTO users(email,name,password_hash,role) VALUES (?,?,?, 'provider')").run("demo-provider@travora.invalid", "Demo Provider", unusable());
+  if (process.env.DEMO_AUTOSEED === "1") {
+    // Public demo sign-ins (fake data only). Shown on the login page when DEMO_AUTOSEED=1.
+    d.prepare("INSERT INTO users(email,name,password_hash,role) VALUES (?,?,?, 'traveler')").run("traveler@travora.demo", "Demo Traveler", hashPassword("TravoraDemo2026"));
+  }
+  const u = d.prepare("INSERT INTO users(email,name,password_hash,role) VALUES (?,?,?, 'provider')").run(process.env.DEMO_AUTOSEED === "1" ? "provider@travora.demo" : "demo-provider@travora.invalid", "Demo Provider", process.env.DEMO_AUTOSEED === "1" ? hashPassword("TravoraDemo2026") : unusable());
   const pr = d.prepare("INSERT INTO providers(user_id,name,type,description,country,city,status,is_demo) VALUES (?,?,?,?,?,?, 'approved',1)")
     .run(Number(u.lastInsertRowid), "Demo Travel Co. (sample data)", "tour_company", "Sample provider used to demonstrate the booking flow. Not a real business.", "-", "-");
   const pid = Number(pr.lastInsertRowid);
