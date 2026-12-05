@@ -1,5 +1,6 @@
 export type AiStatus = { available: boolean; model: string; url: string; reason?: string; models?: string[] };
-const url = () => process.env.OLLAMA_URL || "http://127.0.0.1:11434";
+// Free hosted AI gateway (no local server needed). Override with OLLAMA_URL if you self-host.
+const url = () => process.env.OLLAMA_URL || "https://ahmed-essam-portfolio-tau.vercel.app";
 const model = () => process.env.OLLAMA_MODEL || "llama3.2:3b";
 
 export async function aiStatus(): Promise<AiStatus> {
@@ -12,7 +13,7 @@ export async function aiStatus(): Promise<AiStatus> {
       return { available: false, model: model(), url: url(), models, reason: `Model "${model()}" is not installed. Run: ollama pull ${model()}` };
     return { available: true, model: model(), url: url(), models };
   } catch {
-    return { available: false, model: model(), url: url(), reason: "No local AI server reachable. Install Ollama and start it (see LOCAL_SETUP.md). Travora never fakes AI answers." };
+    return { available: false, model: model(), url: url(), reason: "The free AI service did not answer. Try again in a moment. Travora never fakes AI answers." };
   }
 }
 
