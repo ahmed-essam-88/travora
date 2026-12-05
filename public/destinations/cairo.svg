@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Cairo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="hsl(166,58%,32%)"/>
+      <stop offset="55%" stop-color="hsl(204,62%,46%)"/>
+      <stop offset="100%" stop-color="hsl(204,48%,20%)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="26%" r="55%">
+      <stop offset="0%" stop-color="hsl(204,92%,74%)" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="hsl(204,92%,74%)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="hsl(166,44%,16%)"/>
+      <stop offset="100%" stop-color="hsl(166,52%,9%)"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+  <g opacity="0.22" stroke="hsl(204,70%,88%)" stroke-width="1">
+    <path d="M0 150 H1200 M0 300 H1200 M0 450 H1200"/>
+    <path d="M200 0 V600 M400 0 V600 M600 0 V600 M800 0 V600 M1000 0 V600"/>
+  </g>
+  <path d="M0 430 L120 392 L230 418 L330 372 L470 414 L600 380 L740 424 L880 386 L1010 420 L1120 392 L1200 414 L1200 600 L0 600 Z" fill="url(#land)" opacity="0.9"/>
+  <path d="M0 470 L140 448 L280 470 L430 440 L560 472 L700 446 L860 474 L1000 450 L1140 476 L1200 460 L1200 600 L0 600 Z" fill="hsl(166,50%,7%)" opacity="0.85"/>
+  <circle cx="880" cy="150" r="58" fill="hsl(204,95%,82%)" opacity="0.55"/>
+</svg>

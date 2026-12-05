@@ -4,7 +4,6 @@ import { getDb } from "@/lib/db";
 import { getLang, t } from "@/lib/i18n";
 import { currentUser } from "@/lib/auth";
 import { pick, monthList, ratingFor } from "@/lib/queries";
-import { wikiPhoto } from "@/lib/photo";
 import { fmt } from "@/lib/money";
 import Hero from "@/components/Hero";
 import Map from "@/components/Map";
@@ -14,7 +13,7 @@ export default async function Dest({ params }: { params: { slug: string } }) {
   const lang = getLang(); const L = t(lang); const db = getDb(); const user = currentUser();
   const d = db.prepare("SELECT * FROM destinations WHERE slug=?").get(params.slug) as any;
   if (!d) notFound();
-  const photo = await wikiPhoto(d.wikipedia_url);
+  const photo = { src: `/destinations/${d.slug}.svg`, page: d.wikipedia_url };
   const att = db.prepare("SELECT * FROM attractions WHERE destination_id=?").all(d.id) as any[];
   const listings = db.prepare(`SELECT l.*, pr.name provider FROM listings l JOIN providers pr ON pr.id=l.provider_id WHERE l.destination_id=? AND l.status='published' AND pr.status='approved' ORDER BY l.kind`).all(d.id) as any[];
   const reviews = db.prepare(`SELECT r.*, u.name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.destination_id=? AND r.status='visible' ORDER BY r.id DESC LIMIT 20`).all(d.id) as any[];
