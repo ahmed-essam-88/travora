@@ -25,6 +25,6 @@ export default async function Home() {
     <section className="grid gap-4 sm:grid-cols-3">
       {[["Plan", lang === "ar" ? "ابنِ جدولًا يوميًا واعرض الأماكن على الخريطة وقدّر المسافات." : "Build day-by-day itineraries, see places on a map, estimate distances."],
         ["Book", lang === "ar" ? "اطلب الحجز من مزوّدين مسجّلين. الحجز طلب حتى يؤكده المزوّد." : "Request bookings from registered providers. A booking is a request until the provider confirms."],
-        ["Ask", lang === "ar" ? "مساعد يعمل على نموذج محلي مفتوح المصدر، دون مفاتيح API مدفوعة." : "An assistant running on a local open-source model, no paid API keys."]].map(([h, p]) => (<div key={h} className="card p-5"><h3 className="font-bold text-teal-700">{h}</h3><p className="mt-1 text-sm">{p}</p></div>))}
+        ["Ask", lang === "ar" ? "مساعد يجاوب على أسئلتك عن الوجهات. النسخة المستضافة بتبعت اللي بتكتبه لخدمة مشتركة مجانية." : "An assistant that answers questions about destinations. The hosted demo sends what you type to a free shared service."]].map(([h, p]) => (<div key={h} className="card p-5"><h3 className="font-bold text-teal-700">{h}</h3><p className="mt-1 text-sm">{p}</p></div>))}
     </section></div>);
 }
