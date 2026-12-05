@@ -14,5 +14,5 @@ export default function Chat({ dests, available }: { dests: { slug: string; name
       <label className="label" htmlFor="dest">Destination (optional)</label><select id="dest" name="dest" className="input"><option value="">Any</option>{dests.map((d) => <option key={d.slug} value={d.slug}>{d.name_en}</option>)}</select>
       <label className="label" htmlFor="question">Your question</label><textarea id="question" name="question" required minLength={3} maxLength={600} rows={3} className="input" placeholder="Suggest a 3-day plan for Luxor focused on history" />
       {err && <p role="alert" className="text-sm text-red-700">{err}</p>}
-      <button className="btn" disabled={busy || !available}>{busy ? "Thinking (local model, may take a while)..." : "Ask"}</button></form></div>);
+      <button className="btn" disabled={busy || !available}>{busy ? "Thinking (free shared service, may take a while)..." : "Ask"}</button></form></div>);
 }
